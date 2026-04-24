@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Job Portal — Project Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;color:#1e293b;background:#fff;font-size:13px;line-height:1.7;}
+
+  /* COVER PAGE */
+  .cover{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 60%,#60a5fa 100%);color:white;text-align:center;page-break-after:always;}
+  .cover .badge{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);padding:6px 20px;border-radius:20px;font-size:12px;letter-spacing:1px;margin-bottom:30px;}
+  .cover h1{font-size:52px;font-weight:800;margin-bottom:10px;letter-spacing:-1px;}
+  .cover h1 span{color:#93c5fd;}
+  .cover p.sub{font-size:18px;opacity:0.85;margin-bottom:50px;}
+  .cover .meta{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;margin-top:10px;}
+  .cover .meta-item{background:rgba(255,255,255,0.12);padding:16px 28px;border-radius:12px;border:1px solid rgba(255,255,255,0.2);}
+  .cover .meta-item .label{font-size:11px;opacity:0.7;text-transform:uppercase;letter-spacing:1px;}
+  .cover .meta-item .value{font-size:14px;font-weight:700;margin-top:4px;}
+  .cover .divider{width:80px;height:4px;background:rgba(255,255,255,0.4);border-radius:2px;margin:40px auto;}
+
+  /* CONTENT */
+  .content{max-width:820px;margin:0 auto;padding:60px 40px;}
+  h2.section-title{font-size:24px;font-weight:800;color:#1e3a8a;border-left:5px solid #2563eb;padding-left:14px;margin:50px 0 20px;}
+  h3.sub-title{font-size:15px;font-weight:700;color:#1e293b;margin:24px 0 10px;}
+  p{margin-bottom:12px;color:#334155;}
+
+  /* OVERVIEW CARDS */
+  .overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0;}
+  .ov-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:18px;}
+  .ov-card .icon{font-size:24px;margin-bottom:8px;}
+  .ov-card h4{font-size:13px;font-weight:700;color:#1e3a8a;margin-bottom:6px;}
+  .ov-card p{font-size:12px;color:#475569;margin:0;}
+
+  /* TECH STACK */
+  .tech-row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0;}
+  .tech-badge{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;}
+  .tech-badge.green{background:#f0fdf4;color:#15803d;border-color:#bbf7d0;}
+  .tech-badge.purple{background:#faf5ff;color:#7e22ce;border-color:#e9d5ff;}
+
+  /* FEATURES */
+  .feature-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px 20px;margin-bottom:14px;border-left:4px solid #2563eb;}
+  .feature-card.green{border-left-color:#10b981;}
+  .feature-card.red{border-left-color:#ef4444;}
+  .feature-card.purple{border-left-color:#8b5cf6;}
+  .feature-card.orange{border-left-color:#f59e0b;}
+  .feature-card h4{font-size:13px;font-weight:700;margin-bottom:6px;}
+  .feature-card p{font-size:12px;color:#475569;margin:0;}
+  .tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:middle;}
+  .tag.be{background:#eff6ff;color:#1e40af;}
+  .tag.fe{background:#f0fdf4;color:#15803d;}
+
+  /* API TABLE */
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:12px;}
+  th{background:#1e3a8a;color:white;padding:10px 12px;text-align:left;}
+  td{padding:9px 12px;border-bottom:1px solid #e2e8f0;}
+  tr:nth-child(even) td{background:#f8fafc;}
+  .method{font-weight:700;padding:2px 8px;border-radius:4px;font-size:11px;}
+  .get{background:#dcfce7;color:#15803d;}
+  .post{background:#dbeafe;color:#1e40af;}
+  .delete{background:#fee2e2;color:#dc2626;}
+
+  /* FLOW */
+  .flow-step{display:flex;gap:16px;margin-bottom:20px;align-items:flex-start;}
+  .step-num{background:#2563eb;color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;}
+  .step-body h4{font-size:13px;font-weight:700;color:#1e293b;margin-bottom:4px;}
+  .step-body p{font-size:12px;color:#475569;margin:0;}
+  .step-body code{background:#f1f5f9;color:#e11d48;padding:1px 6px;border-radius:4px;font-size:11px;}
+  .connector{width:2px;height:20px;background:#bfdbfe;margin-left:15px;}
+
+  /* FILE STRUCTURE */
+  .file-tree{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:20px;font-family:monospace;font-size:12px;line-height:2;}
+  .ft-blue{color:#60a5fa;}
+  .ft-green{color:#4ade80;}
+  .ft-yellow{color:#fbbf24;}
+
+  /* FOOTER */
+  .page-footer{text-align:center;margin-top:60px;padding-top:20px;border-top:1px solid #e2e8f0;color:#94a3b8;font-size:11px;}
+
+  @media print{
+    .cover{min-height:100vh;}
+    .content{padding:40px 30px;}
+    h2.section-title{page-break-before:auto;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ COVER PAGE ═══════════════ -->
+<div class="cover">
+  <div class="badge">📄 FULL STACK PROJECT REPORT</div>
+  <h1>Job <span>Portal</span></h1>
+  <p class="sub">A Full-Stack Web Application — React + Spring Boot</p>
+  <div class="divider"></div>
+  <div class="meta">
+    <div class="meta-item">
+      <div class="label">Frontend</div>
+      <div class="value">React.js + Vite</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Backend</div>
+      <div class="value">Spring Boot (Java)</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Communication</div>
+      <div class="value">REST API (JSON)</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Date</div>
+      <div class="value">April 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CONTENT ═══════════════ -->
+<div class="content">
+
+  <!-- ─── SECTION 1: OVERVIEW ─── -->
+  <h2 class="section-title">1. Project Overview</h2>
+
+  <p>
+    The <strong>Job Portal</strong> is a full-stack web application that allows users to browse job listings,
+    post new jobs, delete jobs, and apply for jobs by uploading a resume — all in real time. The project
+    is divided into two independent servers: a <strong>React.js frontend</strong> running on port 5173
+    and a <strong>Spring Boot backend</strong> running on port 8081, communicating via RESTful HTTP APIs.
+  </p>
+
+  <div class="overview-grid">
+    <div class="ov-card">
+      <div class="icon">🎯</div>
+      <h4>Purpose</h4>
+      <p>To demonstrate a modern full-stack architecture connecting a JavaScript frontend with a Java backend through REST APIs.</p>
+    </div>
+    <div class="ov-card">
+      <div class="icon">👤</div>
+      <h4>Target Users</h4>
+      <p>Job seekers who can browse and apply for jobs, and recruiters who can post and manage listings.</p>
+    </div>
+    <div class="ov-card">
+      <div class="icon">🏗️</div>
+      <h4>Architecture</h4>
+      <p>Decoupled client-server architecture. Frontend and backend are completely separate and communicate over HTTP.</p>
+    </div>
+    <div class="ov-card">
+      <div class="icon">💾</div>
+      <h4>Data Storage</h4>
+      <p>In-memory storage (Java ArrayList). Data resets when the backend server restarts. No database connected yet.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-title">Technology Stack</h3>
+  <p><strong>Frontend:</strong></p>
+  <div class="tech-row">
+    <span class="tech-badge green">React.js 18</span>
+    <span class="tech-badge green">Vite (Build Tool)</span>
+    <span class="tech-badge green">React Router DOM</span>
+    <span class="tech-badge green">Vanilla CSS</span>
+    <span class="tech-badge green">Fetch API</span>
+  </div>
+  <p><strong>Backend:</strong></p>
+  <div class="tech-row">
+    <span class="tech-badge">Spring Boot 3</span>
+    <span class="tech-badge">Java 17+</span>
+    <span class="tech-badge">Spring Web MVC</span>
+    <span class="tech-badge">Maven</span>
+  </div>
+
+  <h3 class="sub-title">Project File Structure</h3>
+  <div class="file-tree">
+    <span class="ft-blue">job-portal/</span><br>
+    ├── <span class="ft-blue">frontend/</span>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ← React App (port 5173)<br>
+    │&nbsp;&nbsp; └── src/<br>
+    │&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; ├── <span class="ft-green">main.jsx</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ← App entry point<br>
+    │&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; ├── <span class="ft-green">App.jsx</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ← Route definitions<br>
+    │&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; ├── <span class="ft-green">Login.jsx</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ← Login page<br>
+    │&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; ├── <span class="ft-green">Home.jsx</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ← Dashboard page<br>
+    │&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; └── <span class="ft-green">index.css</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ← Global styles<br>
+    │<br>
+    └── <span class="ft-blue">backend/</span>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ← Spring Boot App (port 8081)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp; └── src/main/java/com/jobportal/backend/<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ├── <span class="ft-yellow">BackendApplication.java</span> ← Server entry point<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ├── <span class="ft-yellow">AuthController.java</span> &nbsp;&nbsp;&nbsp;← Login API<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ├── <span class="ft-yellow">JobController.java</span> &nbsp;&nbsp;&nbsp;&nbsp;← Jobs CRUD API<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; └── <span class="ft-yellow">Job.java</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← Job data model
+  </div>
+
+
+  <!-- ─── SECTION 2: FEATURES ─── -->
+  <h2 class="section-title">2. Features of the Project (Functionality)</h2>
+
+  <div class="feature-card">
+    <h4>🔐 Feature 1 — User Login <span class="tag be">Backend</span><span class="tag fe">Frontend</span></h4>
+    <p>Users enter their email and password on the Login page. The credentials are sent to the backend via a POST request. The backend validates that the email contains "@" and the password is not empty. On success, the user is redirected to the Home dashboard. On failure, an error alert is shown.</p>
+  </div>
+
+  <div class="feature-card green">
+    <h4>📋 Feature 2 — View All Job Listings <span class="tag be">Backend</span><span class="tag fe">Frontend</span></h4>
+    <p>When the Home page loads, it automatically fetches all available jobs from the backend (GET /api/jobs). The jobs are displayed as individual cards showing the job title, company, location, and description. Two sample jobs are pre-loaded in the backend on startup.</p>
+  </div>
+
+  <div class="feature-card purple">
+    <h4>🔍 Feature 3 — Live Job Search <span class="tag fe">Frontend Only</span></h4>
+    <p>A search bar at the top of the Home page allows users to filter jobs in real time by typing. It searches across job title, company name, and location simultaneously. This is done entirely in the frontend using JavaScript — no backend API call is made during search.</p>
+  </div>
+
+  <div class="feature-card orange">
+    <h4>➕ Feature 4 — Post a New Job <span class="tag be">Backend</span><span class="tag fe">Frontend</span></h4>
+    <p>A sidebar form allows users to post a new job by entering the Title, Company, Location, and Description. On submission, the data is sent to the backend (POST /api/jobs) which saves it and returns the saved job with an auto-generated ID. The new job instantly appears in the list without a page refresh.</p>
+  </div>
+
+  <div class="feature-card red">
+    <h4>🗑️ Feature 5 — Delete a Job <span class="tag be">Backend</span><span class="tag fe">Frontend</span></h4>
+    <p>Each job card has a Delete button. Clicking it sends a DELETE request to the backend (DELETE /api/jobs/{id}). The backend removes the job from its in-memory list, and the frontend immediately removes the card from the UI using state filtering — no page reload needed.</p>
+  </div>
+
+  <div class="feature-card green">
+    <h4>📄 Feature 6 — Apply with Resume Upload <span class="tag be">Backend</span><span class="tag fe">Frontend</span></h4>
+    <p>Each job card has an "Apply Now" button which opens a hidden file picker (accepts PDF, DOC, DOCX). Once a file is selected, it is sent to the backend (POST /api/jobs/{id}/apply) as multipart/form-data. The backend logs the filename. On success, the button is replaced by a green "✓ Applied with: filename" confirmation.</p>
+  </div>
+
+  <div class="feature-card purple">
+    <h4>♥ Feature 7 — Save / Unsave Jobs <span class="tag fe">Frontend Only</span></h4>
+    <p>Users can bookmark jobs using the Save button (♡) on each card, which toggles to a pink "♥ Saved" state. This is managed in React state (a JavaScript Set) and is purely a frontend feature — saves are not persisted to the backend and will reset on page refresh.</p>
+  </div>
+
+  <div class="feature-card">
+    <h4>🎨 Feature 8 — Animations & Responsive Design <span class="tag fe">Frontend Only</span></h4>
+    <p>The app uses CSS animations (fadeIn slide-up) for job cards and the hero section. Buttons lift on hover with a shadow effect. Input fields glow blue on focus. The Post Job section is sticky-positioned so it stays visible while scrolling. All styles are defined in index.css using CSS variables for a consistent color theme.</p>
+  </div>
+
+  <h3 class="sub-title">Backend API Endpoints Reference</h3>
+  <table>
+    <tr>
+      <th>Method</th><th>Endpoint</th><th>File</th><th>Description</th>
+    </tr>
+    <tr>
+      <td><span class="method get">GET</span></td>
+      <td>/</td>
+      <td>BackendApplication.java</td>
+      <td>Health check — returns welcome message</td>
+    </tr>
+    <tr>
+      <td><span class="method post">POST</span></td>
+      <td>/api/auth/login</td>
+      <td>AuthController.java</td>
+      <td>Authenticates user credentials</td>
+    </tr>
+    <tr>
+      <td><span class="method get">GET</span></td>
+      <td>/api/jobs</td>
+      <td>JobController.java</td>
+      <td>Returns all job listings as JSON</td>
+    </tr>
+    <tr>
+      <td><span class="method post">POST</span></td>
+      <td>/api/jobs</td>
+      <td>JobController.java</td>
+      <td>Creates and saves a new job</td>
+    </tr>
+    <tr>
+      <td><span class="method delete">DELETE</span></td>
+      <td>/api/jobs/{id}</td>
+      <td>JobController.java</td>
+      <td>Deletes a job by its ID</td>
+    </tr>
+    <tr>
+      <td><span class="method post">POST</span></td>
+      <td>/api/jobs/{id}/apply</td>
+      <td>JobController.java</td>
+      <td>Receives resume file for a job application</td>
+    </tr>
+  </table>
+
+
+  <!-- ─── SECTION 3: FLOW ─── -->
+  <h2 class="section-title">3. Flow of the Project</h2>
+
+  <h3 class="sub-title">A. Application Startup Flow</h3>
+
+  <div class="flow-step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <h4>Backend Server Starts</h4>
+      <p><code>BackendApplication.java</code> runs <code>main()</code> → Spring Boot starts on <code>http://localhost:8081</code>. JobController pre-loads 2 sample jobs into memory.</p>
+    </div>
+  </div>
+  <div class="connector"></div>
+  <div class="flow-step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <h4>Frontend Server Starts</h4>
+      <p>Vite dev server starts on <code>http://localhost:5173</code>. Browser loads <code>index.html</code> which contains <code>&lt;div id="root"&gt;</code>.</p>
+    </div>
+  </div>
+  <div class="connector"></div>
+  <div class="flow-step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <h4>React Mounts</h4>
+      <p><code>main.jsx</code> runs → mounts <code>&lt;App /&gt;</code> into the root div. <code>App.jsx</code> sets up routing.</p>
+    </div>
+  </div>
+  <div class="connector"></div>
+  <div class="flow-step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <h4>Login Page Renders</h4>
+      <p>URL is <code>/</code> → Router renders <code>&lt;Login /&gt;</code> component from <code>Login.jsx</code>.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-title">B. Login Flow</h3>
+
+  <div class="flow-step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <h4>User Enters Credentials</h4>
+      <p>Types email and password → React state updates via <code>useState</code> hooks on every keystroke.</p>
+    </div>
+  </div>
+  <div class="connector"></div>
+  <div class="flow-step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <h4>Form Submit → API Call</h4>
+      <p><code>handleLogin()</code> fires → sends <code>POST http://localhost:8081/api/auth/login</code> with <code>{ email, password }</code> as JSON body.</p>
+    </div>
+  </div>
+  <div class="connector"></div>
+  <div class="flow-step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <h4>Backend Validates</h4>
+      <p><code>AuthController.java</code> checks: email contains "@" AND password is not empty → returns HTTP 200 with token, OR HTTP 401 with error message.</p>
+    </div>
+  </div>
+  <div class="connector"></div>
+  <div class="flow-step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <h4>Redirect to Home</h4>
+      <p>On success → <code>navigate('/home')</code> → Router renders <code>&lt;Home /&gt;</code> from <code>Home.jsx</code>.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-title">C. Home Page Flow</h3>
+
+  <div class="flow-step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <h4>Auto-fetch Jobs</h4>
+      <p><code>useEffect</code> runs on mount → <code>GET /api/jobs</code> → backend returns JSON array → stored in <code>jobs</code> state → rendered as cards.</p>
+    </div>
+  </div>
+  <div class="connector"></div>
+  <div class="flow-step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <h4>Search Jobs</h4>
+      <p>User types in search bar → <code>searchTerm</code> state updates → <code>filteredJobs</code> computed in-memory → cards re-render. No backend call.</p>
+    </div>
+  </div>
+  <div class="connector"></div>
+  <div class="flow-step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <h4>Post a Job</h4>
+      <p>Fill form → submit → <code>POST /api/jobs</code> with job JSON → backend assigns ID and saves → new job appended to <code>jobs</code> state.</p>
+    </div>
+  </div>
+  <div class="connector"></div>
+  <div class="flow-step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <h4>Delete a Job</h4>
+      <p>Click Delete → <code>DELETE /api/jobs/{id}</code> → backend removes from list → frontend filters job out of <code>jobs</code> state.</p>
+    </div>
+  </div>
+  <div class="connector"></div>
+  <div class="flow-step">
+    <div class="step-num">5</div>
+    <div class="step-body">
+      <h4>Apply for a Job</h4>
+      <p>Click Apply → file picker opens → user selects resume → <code>POST /api/jobs/{id}/apply</code> with file → backend logs filename → button replaced with "✓ Applied" status.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-title">D. Complete System Architecture Diagram</h3>
+
+  <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:24px;font-family:monospace;font-size:11.5px;line-height:2.2;color:#1e293b;">
+    <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;">
+      <div style="background:#eff6ff;border:2px solid #2563eb;border-radius:8px;padding:14px;text-align:center;">
+        <div style="font-weight:800;color:#1e3a8a;font-size:13px;">🌐 BROWSER</div>
+        <div style="font-size:11px;color:#475569;margin-top:4px;">localhost:5173</div>
+        <hr style="border-color:#bfdbfe;margin:8px 0;">
+        <div>index.html</div>
+        <div>main.jsx → App.jsx</div>
+        <div style="color:#2563eb;">/ → Login.jsx</div>
+        <div style="color:#10b981;">/home → Home.jsx</div>
+      </div>
+      <div style="text-align:center;font-size:11px;">
+        <div style="color:#2563eb;font-weight:700;">HTTP</div>
+        <div>POST /api/auth/login</div>
+        <div>⇄</div>
+        <div>GET /api/jobs</div>
+        <div>⇄</div>
+        <div>POST /api/jobs</div>
+        <div>⇄</div>
+        <div>DELETE /api/jobs/{id}</div>
+        <div>⇄</div>
+        <div>POST /api/jobs/{id}/apply</div>
+      </div>
+      <div style="background:#f0fdf4;border:2px solid #10b981;border-radius:8px;padding:14px;text-align:center;">
+        <div style="font-weight:800;color:#15803d;font-size:13px;">☕ SPRING BOOT</div>
+        <div style="font-size:11px;color:#475569;margin-top:4px;">localhost:8081</div>
+        <hr style="border-color:#bbf7d0;margin:8px 0;">
+        <div>BackendApplication.java</div>
+        <div>AuthController.java</div>
+        <div>JobController.java</div>
+        <div>Job.java (model)</div>
+        <div style="color:#64748b;font-size:10px;margin-top:6px;">In-memory storage (ArrayList)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <p>Job Portal — Full Stack Project Report &nbsp;|&nbsp; React.js + Spring Boot &nbsp;|&nbsp; April 2026</p>
+    <p style="margin-top:4px;">To save as PDF: Press <strong>Ctrl + P</strong> → Select "Save as PDF" → Click Save</p>
+  </div>
+
+</div>
+
+</body>
+</html>
